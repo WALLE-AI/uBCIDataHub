@@ -1,6 +1,6 @@
-import {card,detailContent} from './dataset-view.js';
+import {card,detailContent} from './resource-view.js';
 import {initSample} from './sample-view.js';
-import {datasets,filterDatasets} from './datasets.js';
+import {datasets,filterDatasets,domains} from './datasets.js';
 import './capability-interactions.js';
 
 const $=(s,r=document)=>r.querySelector(s);
@@ -10,6 +10,10 @@ const store=(k,v)=>{try{sessionStorage.setItem(k,v);}catch{}};
 const read=k=>{try{return sessionStorage.getItem(k);}catch{return null;}};
 const detailHref=d=>`数据集详情.html?id=${encodeURIComponent(d.id)}`;
 const page=document.body.dataset.page;
+if(page==='benchmark')import('./benchmark.js').catch(()=>{
+  const box=document.getElementById('bench-content');
+  box.innerHTML='<div class="demo-note" role="alert">评测模块加载失败，请刷新重试。</div>';
+});
 
 
 const menu=document.createElement('dialog');
@@ -79,8 +83,8 @@ if(page==='home'&&'IntersectionObserver'in window){
 
 function initCatalog(){
   let params=new URLSearchParams(location.search);
-  const groups=[['scene','研究场景',datasets.map(d=>d.scene)],['disease','病种与人群',datasets.map(d=>d.disease)],['modality','信号模态',datasets.flatMap(d=>d.modalities)],['task','研究任务',datasets.map(d=>d.task)],['access','访问方式',datasets.map(d=>d.access)]];
-  $('#filter-fields').innerHTML=groups.map(([key,title,vals])=>`<fieldset><legend>${title}</legend>${[...new Set(vals)].map(v=>`<label class="check"><input type="checkbox" name="${key}" value="${escape(v)}">${escape(v)}</label>`).join('')}</fieldset>`).join('')+'<fieldset><legend>采集特征</legend><label class="check"><input type="checkbox" name="multi" value="1">多中心采集</label><label class="check"><input type="checkbox" name="follow" value="1">纵向随访</label></fieldset>';
+  const groups=[['domain','研究领域',Object.keys(domains)],['scene','应用场景',datasets.map(d=>d.scene)],['modality','信号模态',datasets.flatMap(d=>d.modalities)],['access','访问方式',datasets.map(d=>d.access)],['verification','证据核验',datasets.map(d=>d.verification)],['resourceKind','条目类型',datasets.map(d=>d.resourceKind)],['disease','病种与人群',datasets.map(d=>d.disease)],['task','研究任务',datasets.map(d=>d.task)]];
+  $('#filter-fields').innerHTML=groups.map(([key,title,vals],i)=>`<details ${i<3?'open':''}><summary>${title}</summary><fieldset><legend class="sr-only">${title}</legend>${[...new Set(vals)].map(v=>`<label class="check"><input type="checkbox" name="${key}" value="${escape(v)}">${escape(key==='domain'?domains[v]:v)}</label>`).join('')}</fieldset></details>`).join('')+'<fieldset><legend>采集特征</legend><label class="check"><input type="checkbox" name="multi" value="1">多中心采集</label><label class="check"><input type="checkbox" name="follow" value="1">纵向随访</label></fieldset>';
   const input=$('#catalog-search input'),aside=$('#filters'),toggle=$('.filter-mobile');
   $('#filter-fields').insertAdjacentHTML('beforeend','<details><summary>更多采集条件</summary><div style="padding:0 12px"><label class="field">至少受试者数<input name="minSubjects" type="number" min="0" step="1" placeholder="不限"></label><label class="field">最低采样率（Hz）<input name="minRate" type="number" min="0" step="1" placeholder="不限"></label></div></details>');
   function update(push=true){
@@ -88,14 +92,14 @@ function initCatalog(){
   }
   function render(){
     input.value=params.get('q')||'';$('#sort').value=params.get('sort')==='updated'?'updated':'relevance';
-    $$('input[type=checkbox]',aside).forEach(el=>el.checked=params.getAll(el.name).includes(el.value));
+    $$('input[type=checkbox]',aside).forEach(el=>{el.checked=params.getAll(el.name).includes(el.value);if(el.checked&&el.closest('details'))el.closest('details').open=true;});
     $$('input[type=number]',aside).forEach(el=>el.value=params.get(el.name)||'');
-    const filtered=filterDatasets(datasets,params),pageSize=4,pages=Math.max(1,Math.ceil(filtered.length/pageSize));
+    const filtered=filterDatasets(datasets,params),pageSize=8,pages=Math.max(1,Math.ceil(filtered.length/pageSize));
     const rawPage=Number(params.get('page')||1);const current=Math.max(1,Math.min(pages,Number.isFinite(rawPage)?Math.floor(rawPage):1));
-    $('#result-count').textContent=`${filtered.length} 个研究资源 · 共 ${datasets.length} 个`;
+    $('#result-count').textContent=`${filtered.length} 个资源条目 · 共 ${datasets.length} 个（含系列与子集）`;
     $('#results').innerHTML=filtered.length?filtered.slice((current-1)*pageSize,current*pageSize).map(card).join(''):'<div class="empty" style="grid-column:1/-1"><h3>暂无匹配的数据资源</h3><p>试试减少筛选条件，或登记尚未覆盖的研究需求。</p><button class="btn" data-clear>清空条件</button> <button class="btn btn-primary" data-apply="需求登记">登记需求</button></div>';
-    const chipLabel=(k,v)=>k==='multi'?'多中心':k==='follow'?'纵向随访':k==='minSubjects'?`至少 ${v} 人`:k==='minRate'?`最低 ${v} Hz`:v;
-    $('#chips').innerHTML=[...params].filter(([k])=>['q','scene','disease','modality','task','access','multi','follow','minSubjects','minRate'].includes(k)).map(([k,v])=>`<button class="chip" data-key="${escape(k)}" data-value="${escape(v)}" aria-label="移除条件 ${escape(chipLabel(k,v))}">${escape(chipLabel(k,v))} ×</button>`).join('');
+    const chipLabel=(k,v)=>k==='domain'?domains[v]||v:k==='multi'?'多中心':k==='follow'?'纵向随访':k==='minSubjects'?`至少 ${v} 人`:k==='minRate'?`最低 ${v} Hz`:v;
+    $('#chips').innerHTML=[...params].filter(([k])=>['q','domain','verification','resourceKind','scene','disease','modality','task','access','multi','follow','minSubjects','minRate'].includes(k)).map(([k,v])=>`<button class="chip" data-key="${escape(k)}" data-value="${escape(v)}" aria-label="移除条件 ${escape(chipLabel(k,v))}">${escape(chipLabel(k,v))} ×</button>`).join('');
     $('#pagination').innerHTML=pages>1?`<button class="btn btn-small" data-page="${current-1}" ${current===1?'disabled':''}>上一页</button><span class="small">${current} / ${pages}</span><button class="btn btn-small" data-page="${current+1}" ${current===pages?'disabled':''}>下一页</button>`:'';
     store('bci-catalog-url',location.pathname+location.search);
   }

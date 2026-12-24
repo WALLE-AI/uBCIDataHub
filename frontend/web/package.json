@@ -3,13 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "research:sync": "node scripts/sync-research.mjs",
     "build": "node scripts/build-portal.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node scripts/verify-data.mjs",
     "test:ui": "node scripts/verify-ui.mjs",
     "test:standards": "node scripts/verify-standards.mjs",
     "test:capabilities": "node scripts/verify-capabilities.mjs",
-    "test:samples": "node scripts/verify-samples.mjs"
+    "test:samples": "node scripts/verify-samples.mjs",
+    "test:benchmark": "node scripts/verify-benchmark.mjs",
+    "test:research": "node scripts/verify-research-catalog.mjs",
+    "export:architecture": "node scripts/export-architecture.mjs",
+    "style:architecture": "node scripts/style-architecture-image.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1"

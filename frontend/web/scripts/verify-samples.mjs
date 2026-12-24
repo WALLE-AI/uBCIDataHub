@@ -10,7 +10,7 @@ const context=await browser.newContext({viewport:{width:1440,height:1000},accept
 const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
 try{
   await page.goto(base);assert.equal(await page.locator('.sample-card-link').count(),6);
-  for(const d of datasets){
+  for(const d of datasets.filter(d=>d.hasSample)){
     const dir=new URL('../samples/'+d.id+'/',import.meta.url);
     const jsonText=await readFile(new URL('sample.json',dir),'utf8'),data=JSON.parse(jsonText);
     const csv=await readFile(new URL('signal.csv',dir),'utf8'),rows=csv.trim().split('\n').slice(1);

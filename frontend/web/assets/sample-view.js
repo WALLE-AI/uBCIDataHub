@@ -1,5 +1,6 @@
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export function sampleSection(d){
+  if(!d.hasSample)return '';
   const path='samples/'+d.id+'/';
   return `<section class="detail-box sample-view" id="sample-data" aria-labelledby="sample-title"><div class="sample-heading"><div><span class="eyebrow">EXPLORE A SAMPLE</span><h2 id="sample-title">${escape(d.scene)} · 样例数据</h2></div><span class="sample">合成样例</span></div><p>用于体验波形、事件与文件结构。由程序生成，未取自该研究数据集，不用于科研结论或临床判断。</p><div class="sample-downloads"><a class="btn btn-small" href="${path}signal.csv" download="${d.id}-synthetic-signal.csv">下载信号 CSV ↓</a><a class="btn btn-small" href="${path}events.csv" download="${d.id}-synthetic-events.csv">下载事件 CSV ↓</a><a class="btn btn-small" href="${path}sample.json" download="${d.id}-synthetic-sample.json">下载完整 JSON ↓</a><a class="text-link" href="${path}README.txt" download="${d.id}-synthetic-README.txt">样例说明 ↓</a></div><div data-sample-body aria-live="polite"><p>正在加载样例波形…</p></div></section>`;
 }

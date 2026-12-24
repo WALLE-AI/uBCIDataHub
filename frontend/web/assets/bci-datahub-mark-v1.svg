@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">BCI DataHub 产品图标</title>
+  <desc id="desc">左侧神经轮廓连接中央数据节点，右侧三个接口向外延伸，代表神经信号汇聚与数据服务。</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b3544"/><stop offset="1" stop-color="#0c1829"/></linearGradient>
+    <linearGradient id="signal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a0f3df"/><stop offset="1" stop-color="#5bcfd5"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#surface)" stroke="#36566a" stroke-width="1.5"/>
+  <g fill="none" stroke="url(#signal)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 14C21 11 15 16 15 23C9 27 10 37 16 41C16 48 22 52 28 49"/>
+    <path d="M18 24H22L28 30M18 40H22L28 34"/>
+    <path d="M37 27L44 18H49M40 32H51M37 37L44 46H49"/>
+  </g>
+  <path d="M32 23L41 32L32 41L23 32Z" fill="#6ce5da"/>
+  <circle cx="32" cy="32" r="3.2" fill="#0d2633"/>
+  <g fill="#9bf0e3"><circle cx="50" cy="18" r="3.3"/><circle cx="52" cy="32" r="3.3"/><circle cx="50" cy="46" r="3.3"/></g>
+</svg>

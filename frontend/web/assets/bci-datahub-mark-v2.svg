@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">BCI DataHub 产品图标</title>
+  <desc id="desc">对称的两侧脑回汇聚至中心数据节点，表示脑机连接与神经数据融合。</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#193747"/><stop offset="1" stop-color="#0c1728"/></linearGradient>
+    <linearGradient id="neural" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bf3df"/><stop offset="1" stop-color="#55cbd5"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="url(#surface)" stroke="#345568" stroke-width="1.4"/>
+  <g fill="none" stroke="url(#neural)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 16C21 12 15 17 16 23C10 26 10 35 15 38C13 44 18 50 24 48L27 46V39"/>
+    <path d="M37 16C43 12 49 17 48 23C54 26 54 35 49 38C51 44 46 50 40 48L37 46V39"/>
+    <path d="M21 25C21 29 24 32 27 32M43 25C43 29 40 32 37 32"/>
+  </g>
+  <rect x="27" y="27" width="10" height="10" rx="3.5" fill="#e1fff7"/>
+  <path d="M32 18V22M32 42V46" fill="none" stroke="#6ce5da" stroke-width="3" stroke-linecap="round"/>
+</svg>

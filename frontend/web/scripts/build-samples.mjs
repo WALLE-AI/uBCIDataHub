@@ -14,6 +14,7 @@ const configurations={
 const sin=(f,t,p=0)=>Math.sin(2*Math.PI*f*t+p);
 export async function buildSamples(){
   for(const [index,d] of datasets.entries()){
+    if(!d.hasSample)continue;
     const config=configurations[d.id],rate=256,duration=12;
     let seed=20261116+index;
     const noise=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296-.5;};
